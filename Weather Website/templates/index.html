@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      <meta charset="UTF-8">
+      <link href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6985fed82f8a031dd9949dce/4c2003109_Icon-1.png" rel="icon" type="image/svg+xml"/>
+      <title>Weather Website</title>
+      <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+   <form action="/getweather" method="post">
+      Location
+      <br>
+      <input type="text" name="city"><br>
+      <button type="submit">Submit</button>
+   </form>
+   {% if data and data.country_code and data.temp}
+      <h1>{{ data.location }}</h1>
+      <p>The country code is {{ data.country_code}}</p>
+      <p>The temperature is {{ data.temp }}</p>
+   {% else %}
+      <p>{{ error }}</p>
+   {% endif}
+</body>
+</html>
